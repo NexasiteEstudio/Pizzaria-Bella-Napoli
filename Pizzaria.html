@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pizzaria Bella Napoli - Autêntica Pizza Italiana</title>
+  <style>
+    /* ===== Reset e Variáveis ===== */
+    :root {
+      --primary-red: #C41E3A;
+      --primary-gold: #FFD700;
+      --secondary-dark: #2D1B1B;
+      --accent-cream: #FFF8E1;
+      --bg-dark: #0F0F0F;
+      --bg-card: #1A1A1A;
+      --bg-card-hover: #252525;
+      --text-light: #FFFFFF;
+      --text-muted: #B0B0B0;
+      --border-gold: rgba(255, 215, 0, 0.4);
+      --gradient-primary: linear-gradient(135deg, var(--primary-red) 0%, #8B0000 100%);
+      --gradient-secondary: linear-gradient(135deg, var(--secondary-dark) 0%, var(--bg-dark) 100%);
+      --gradient-card: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+    }
+    
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    
+    html,body { 
+      height:100%; 
+      background:var(--bg-dark); 
+      color:var(--text-light); 
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; 
+      -webkit-font-smoothing:antialiased;
+      overflow-x: hidden;
+    }
+    
+    /* Efeito de partículas no fundo */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      opacity: 0.1;
+      animation: float 15s infinite linear;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.1;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* ===== Header ===== */
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:16px 20px;
+      background: rgba(45, 27, 27, 0.8);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+    
+    header .brand { 
+      display:flex; 
+      align-items:center; 
+      gap:12px; 
+    }
+    
+    .logo-badge {
+      width:44px; 
+      height:44px; 
+      border-radius:12px;
+      background: var(--gradient-primary);
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      font-weight:800; 
+      color:var(--accent-cream);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .logo-badge::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    header h1 { 
+      margin:0; 
+      font-size:18px; 
+      letter-spacing:0.5px; 
+      color:var(--text-light); 
+      text-shadow:0 2px 8px rgba(0,0,0,.6);
+      font-weight: 700;
+    }
+
+    /* cart button */
+    #cart-btn {
+      background:rgba(45, 27, 27, 0.8); 
+      color:var(--primary-gold); 
+      border:1px solid var(--border-gold);
+      padding:10px 16px; 
+      border-radius:12px; 
+      cursor:pointer; 
+      font-weight:600;
+      display:flex; 
+      gap:8px; 
+      align-items:center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-size: 14px;
+      backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    #cart-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    #cart-btn:hover::before {
+      left: 100%;
+    }
+    
+    #cart-btn:hover { 
+      transform:translateY(-2px); 
+      background:var(--primary-gold); 
+      color:var(--secondary-dark);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+    
+    #cart-count { 
+      background:var(--primary-red); 
+      color:var(--text-light); 
+      padding:4px 8px; 
+      border-radius:50%; 
+      font-weight:800; 
+      font-size:12px;
+      min-width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    #cart-btn:hover #cart-count {
+      background: var(--secondary-dark);
+      color: var(--primary-gold);
+    }
+
+    /* ===== Layout Principal ===== */
+    .container { 
+      max-width:100%; 
+      margin:0 auto; 
+      padding:16px; 
+      display:block;
+    }
+
+    /* ===== Menu Cards ===== */
+    .menu { 
+      background:transparent; 
+      margin-bottom: 80px;
+    }
+    
+    .category { 
+      margin-bottom:24px; 
+      position: relative;
+    }
+    
+    .category h2 { 
+      color:var(--primary-gold); 
+      margin:0 0 16px 0; 
+      border-bottom:2px solid var(--primary-red); 
+      padding-bottom:12px; 
+      display:inline-block; 
+      font-size:20px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    
+    .category h2::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-gold);
+      animation: expandLine 2s ease-out forwards;
+    }
+    
+    @keyframes expandLine {
+      to {
+        width: 100%;
+      }
+    }
+    
+    .grid { 
+      display:grid; 
+      grid-template-columns: 1fr; 
+      gap:16px; 
+    }
+
+    .card {
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(45, 27, 27, 0.8) 100%);
+      border-radius:16px; 
+      padding:16px; 
+      display:flex; 
+      gap:16px; 
+      align-items:center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border:1px solid var(--border-gold);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-card);
+      transition: left 0.6s;
+    }
+    
+    .card:hover::before {
+      left: 0;
+    }
+    
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .card:hover::after {
+      opacity: 1;
+    }
+    
+    .card:hover { 
+      transform: translateY(-8px); 
+      box-shadow: 0 16px 40px rgba(196, 30, 58, 0.3);
+      border-color: var(--primary-gold);
+    }
+
+    .thumb {
+      width:120px; 
+      height:100px; 
+      flex-shrink:0; 
+      border-radius:12px; 
+      overflow:hidden; 
+      background:var(--bg-card); 
+      display:flex; 
+      align-items:center; 
+      justify-content:center;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .thumb::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient-primary);
+      opacity: 0.1;
+      z-index: -1;
+    }
+    
+    .thumb img { 
+      width:100%; 
+      height:100%; 
+      object-fit:cover; 
+      display:block;
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover .thumb img {
+      transform: scale(1.1);
+    }
+
+    .card-info { 
+      flex:1; 
+      display:flex; 
+      flex-direction:column; 
+      gap:8px; 
+      position: relative;
+      z-index: 1;
+    }
+    
+    .name { 
+      font-weight:700; 
+      font-size:16px; 
+      color:var(--text-light);
+      line-height: 1.2;
+    }
+    
+    .desc { 
+      font-size:13px; 
+      color:var(--text-muted); 
+      line-height: 1.4;
+    }
+    
+    .price-row { 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center; 
+      gap:12px; 
+      margin-top:8px; 
+    }
+    
+    .price { 
+      font-weight:800; 
+      color:var(--primary-gold); 
+      font-size:16px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .controls { 
+      display:flex; 
+      gap:8px; 
+      align-items:center; 
+    }
+
+    .btn {
+      background:rgba(196, 30, 58, 0.8); 
+      color:var(--text-light); 
+      border:none; 
+      padding:10px 16px; 
+      border-radius:10px; 
+      cursor:pointer; 
+      font-weight:700;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+      backdrop-filter: blur(5px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn:hover { 
+      transform:scale(1.05); 
+      background:var(--primary-gold); 
+      color:var(--secondary-dark);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .small-btn {
+      background:transparent; 
+      border:1px solid var(--border-gold); 
+      color:var(--text-light); 
+      padding:8px 12px; 
+      border-radius:8px; 
+      cursor:pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      backdrop-filter: blur(5px);
+    }
+    
+    .small-btn:hover {
+      background:var(--primary-gold);
+      color:var(--secondary-dark);
+      border-color: var(--primary-gold);
+    }
+
+    /* ===== Carrinho Mobile ===== */
+    #cart {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background: rgba(45, 27, 27, 0.95);
+      z-index: 2000;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.8);
+      border-left: 1px solid var(--border-gold);
+      backdrop-filter: blur(10px);
+    }
+    
+    #cart.open {
+      right: 0;
+    }
+    
+    .cart-header {
+      background: rgba(45, 27, 27, 0.9);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    
+    .cart-header h3 {
+      color: var(--primary-gold);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    #close-cart {
+      background: transparent;
+      border: 1px solid var(--primary-gold);
+      color: var(--primary-gold);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    #close-cart:hover {
+      background: var(--primary-gold);
+      color: var(--secondary-dark);
+      transform: rotate(90deg);
+    }
+    
+    .cart-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .cart-list { 
+      list-style:none; 
+      padding:0; 
+      margin:0 0 20px 0; 
+      display:flex; 
+      flex-direction:column; 
+      gap:12px; 
+    }
+    
+    .cart-item { 
+      display:flex; 
+      gap:12px; 
+      align-items:center; 
+      background:rgba(26, 26, 26, 0.7); 
+      padding:16px; 
+      border-radius:12px; 
+      border:1px solid var(--border-gold);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+    
+    .cart-item:hover {
+      transform: translateX(-4px);
+      border-color: var(--primary-gold);
+    }
+    
+    .cart-item .mini-thumb { 
+      width:70px; 
+      height:60px; 
+      border-radius:8px; 
+      overflow:hidden; 
+      flex-shrink:0;
+      border: 1px solid var(--border-gold);
+    }
+    
+    .cart-item .mini-thumb img{ 
+      width:100%; 
+      height:100%; 
+      object-fit:cover; 
+      display:block; 
+    }
+    
+    .cart-item .cart-info { 
+      flex:1; 
+      font-size:14px; 
+    }
+    
+    .cart-item .cart-info .title { 
+      font-weight:700; 
+      color:var(--text-light);
+      margin-bottom: 4px;
+    }
+    
+    .qty-controls { 
+      display:flex; 
+      gap:8px; 
+      align-items:center; 
+      margin-top:8px; 
+    }
+    
+    .qty-controls button { 
+      background:var(--primary-red); 
+      color:var(--text-light); 
+      border:none; 
+      padding:6px 10px; 
+      border-radius:6px; 
+      cursor:pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    
+    .qty-controls button:hover {
+      background: var(--primary-gold);
+      color: var(--secondary-dark);
+    }
+    
+    .remove-btn { 
+      background:transparent; 
+      color:var(--primary-red); 
+      border:none; 
+      cursor:pointer; 
+      font-size:20px;
+      padding: 4px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    
+    .remove-btn:hover {
+      background: var(--primary-red);
+      color: var(--text-light);
+      transform: scale(1.1);
+    }
+
+    .cart-footer { 
+      background: rgba(26, 26, 26, 0.7);
+      padding: 20px;
+      border-top: 1px solid var(--border-gold);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+    }
+    
+    .total-row { 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center; 
+      font-weight:800; 
+      color:var(--primary-gold); 
+      font-size:20px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    
+    #checkout { 
+      background:var(--primary-red); 
+      color:var(--text-light); 
+      border:none; 
+      padding:16px; 
+      border-radius:12px; 
+      cursor:pointer; 
+      font-weight:800;
+      font-size: 16px;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+    
+    #checkout::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    #checkout:hover::before {
+      left: 100%;
+    }
+    
+    #checkout:hover { 
+      background:var(--primary-gold); 
+      color:var(--secondary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+    }
+
+    /* Efeito de compra realizada */
+    .purchase-effect {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 3000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s ease;
+    }
+
+    .purchase-effect.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .purchase-message {
+      background: linear-gradient(135deg, rgba(45, 27, 27, 0.9) 0%, rgba(26, 26, 26, 0.9) 100%);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid var(--primary-gold);
+      transform: scale(0.7);
+      transition: transform 0.5s ease;
+      max-width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .purchase-effect.active .purchase-message {
+      transform: scale(1);
+    }
+
+    .purchase-message h3 {
+      color: var(--primary-gold);
+      font-size: 24px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .purchase-message p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--primary-gold);
+      opacity: 0;
+      animation: confettiFall 2s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .muted { 
+      color:var(--text-muted); 
+      font-size:13px; 
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Overlay para fechar carrinho */
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ===== Rodapé Melhorado ===== */
+    .footer-animated {
+      position: relative;
+      overflow: hidden;
+      background: rgba(45, 27, 27, 0.8);
+      border-top: 1px solid var(--primary-gold);
+      margin-top: 40px;
+      backdrop-filter: blur(5px);
+    }
+    
+    .footer-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 20px 20px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-section h4 {
+      color: var(--primary-gold);
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    
+    .footer-section p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary-gold);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(26, 26, 26, 0.7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-gold);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(5px);
+    }
+    
+    .social-links a:hover {
+      background: var(--primary-gold);
+      color: var(--secondary-dark);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Animações */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .card {
+      animation: slideIn 0.6s ease-out;
+    }
+
+    /* Responsividade do Rodapé */
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Efeito de partículas no fundo -->
+  <div class="particles" id="particles"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo-badge">BN</div>
+      <div>
+        <h1>Pizzaria Bella Napoli</h1>
+        <div class="muted" style="font-size:12px;">Autêntica Pizza Italiana</div>
+      </div>
+    </div>
+
+    <button id="cart-btn" aria-label="Abrir carrinho">
+      🛒 <span id="cart-label">Carrinho</span>
+      <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- Overlay para fechar carrinho -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <div class="container">
+    <!-- Menu (coluna principal) -->
+    <main class="menu" id="menu-root" aria-live="polite"></main>
+  </div>
+
+  <!-- Carrinho Mobile -->
+  <aside id="cart" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <h3>🛍️ Seu Carrinho</h3>
+      <button class="close" id="close-cart" title="Fechar">✕</button>
+    </div>
+
+    <div class="cart-content">
+      <ul class="cart-list" id="cart-list"></ul>
+    </div>
+
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
+      <button id="checkout">🎉 Finalizar Pedido</button>
+      <div class="muted">* Taxa de entrega calculada no fechamento</div>
+    </div>
+  </aside>
+
+  <!-- Efeito de Compra Realizada -->
+  <div class="purchase-effect" id="purchase-effect">
+    <div class="purchase-message">
+      <h3>🎊 Pedido Confirmado!</h3>
+      <p>Seu pedido foi enviado para o WhatsApp com sucesso!<br>
+      Aguarde nosso contato para confirmar o pedido.<br>
+      <strong>Tempo estimado: 30-45 minutos</strong></p>
+      <button class="btn" id="close-purchase-effect">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <!-- Rodapé Melhorado -->
+  <footer class="footer-animated text-white">
+    <div class="footer-content">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>🍕 Pizzaria Bella Napoli</h4>
+          <p>Autêntica pizza italiana com ingredientes selecionados. Massa fina e crocante, molho especial e forno a lenha para o sabor tradicional de Nápoles.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/pizzeriabellanapoli" target="_blank" title="Instagram">📷</a>
+            <a href="https://facebook.com/pizzeriabellanapoli" target="_blank" title="Facebook">👥</a>
+            <a href="https://wa.me/5511999999999" target="_blank" title="WhatsApp">💬</a>
+            <a href="https://twitter.com/pizzeriabn" target="_blank" title="Twitter">🐦</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>📞 Contato</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+5511999999999">📱 (11) 99999-9999</a></li>
+            <li><a href="mailto:contato@bellanapoli.com">✉️ contato@bellanapoli.com</a></li>
+            <li><a href="#">📍 Rua das Pizzas, 123 - Centro</a></li>
+            <li><a href="#">🕒 Seg à Dom: 18h-23h</a></li>
+          </ul>
+        </div>
+        
+
+      <div class="footer-bottom">
+        <p>© 2024 Pizzaria Bella Napoli - Autêntica Pizza Italiana. Todos os direitos reservados.</p>
+        <p style="margin-top: 8px; font-size: 12px; opacity: 0.7;">
+          Formas de pagamento: 💳 Cartões • 📱 PIX • 💵 Dinheiro
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* -------------- Menu de itens -------------- */
+  const menuItems = [
+  // Pizzas Tradicionais
+  { id: 'p1', category:'Pizzas Tradicionais', name:'Margherita', priceCents:4590, desc:'Molho de tomate, mussarela, manjericão fresco e azeite.', img:'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80' },
+  { id: 'p2', category:'Pizzas Tradicionais', name:'Calabresa', priceCents:4890, desc:'Molho de tomate, mussarela, calabresa fatiada e cebola.', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80' },
+  { id: 'p3', category:'Pizzas Tradicionais', name:'Quatro Queijos', priceCents:5290, desc:'Mussarela, provolone, parmesão e gorgonzola.', img:'https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?auto=format&fit=crop&w=600&q=80' },
+  { id: 'p4', category:'Pizzas Tradicionais', name:'Portuguesa', priceCents:4990, desc:'Mussarela, presunto, ovos, cebola, azeitona e ervilha.', img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80' },
+  { id: 'p5', category:'Pizzas Tradicionais', name:'Frango com Catupiry', priceCents:5190, desc:'Frango desfiado, catupiry e milho verde.', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=600&q=80' },
+
+  // Pizzas Especiais
+  { id: 'e1', category:'Pizzas Especiais', name:'Napolitana', priceCents:5890, desc:'Mussarela de búfala, tomate, rúcula e parmesão.', img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80' },
+  { id: 'e2', category:'Pizzas Especiais', name:'Pepperoni', priceCents:5490, desc:'Mussarela e pepperoni importado.', img:'https://images.unsplash.com/photo-1627626775846-122c4c48409c?auto=format&fit=crop&w=600&q=80' },
+  { id: 'e3', category:'Pizzas Especiais', name:'Bella Napoli', priceCents:6290, desc:'Mussarela, presunto parma, rúcula e tomate seco.', img:'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80' },
+  { id: 'e4', category:'Pizzas Especiais', name:'Quatro Estações', priceCents:5990, desc:'Presunto, champignon, alcachofra e azeitona.', img:'https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?auto=format&fit=crop&w=600&q=80' },
+
+  // Massas Italianas
+  { id: 'm1', category:'Massas Italianas', name:'Spaghetti Carbonara', priceCents:3890, desc:'Spaghetti com molho carbonara tradicional.', img:'https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?auto=format&fit=crop&w=600&q=80' },
+  { id: 'm2', category:'Massas Italianas', name:'Fettuccine Alfredo', priceCents:3590, desc:'Fettuccine com molho cremoso de parmesão.', img:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80' },
+  { id: 'm3', category:'Massas Italianas', name:'Lasanha Bolonhesa', priceCents:4290, desc:'Lasanha com molho bolonhesa e queijo.', img:'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=600&q=80' },
+  { id: 'm4', category:'Massas Italianas', name:'Penne ao Pesto', priceCents:3290, desc:'Penne com molho pesto de manjericão.', img:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=600&q=80' },
+
+  // Bebidas
+  { id: 'b1', category:'Bebidas', name:'Refrigerante 600ml', priceCents:1200, desc:'Coca-Cola, Guaraná ou Fanta Laranja.', img:'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b2', category:'Bebidas', name:'Suco Natural 500ml', priceCents:1500, desc:'Laranja, limão ou abacaxi com hortelã.', img:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80' },
+  { id: 'b3', category:'Bebidas', name:'Água Mineral 500ml', priceCents:600, desc:'Água mineral sem gás.', img:'https://images.unsplash.com/photo-1548839140-29a7495324b2?auto=format&fit=crop&w=600&q=80' },
+
+  // Sobremesas
+  { id: 's1', category:'Sobremesas', name:'Tiramisu', priceCents:1890, desc:'Sobremesa italiana clássica com café.', img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80' },
+  { id: 's2', category:'Sobremesas', name:'Cannoli Siciliano', priceCents:1590, desc:'Massa crocante recheada com ricota doce.', img:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80' },
+  { id: 's3', category:'Sobremesas', name:'Panna Cotta', priceCents:1490, desc:'Sobremesa cremosa com calda de frutas vermelhas.', img:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80' }
+  ];
+
+  /* ===== Variáveis globais ===== */
+  let cart = JSON.parse(localStorage.getItem('bn_cart') || '[]');
+  const money = (cents) => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
+
+  /* ===== Funções do Carrinho ===== */
+  function openCart() {
+    document.getElementById('cart').classList.add('open');
+    document.getElementById('cart-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cart').classList.remove('open');
+    document.getElementById('cart-overlay').classList.remove('active');
+    document.body.style.overflow = 'auto';
+  }
+
+  function showPurchaseEffect() {
+    const effect = document.getElementById('purchase-effect');
+    effect.classList.add('active');
+    
+    // Criar confetti
+    createConfetti();
+  }
+
+  function createConfetti() {
+    const effect = document.getElementById('purchase-effect');
+    for (let i = 0; i < 50; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.animationDelay = Math.random() * 2 + 's';
+      confetti.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+      effect.appendChild(confetti);
+    }
+  }
+
+  function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.width = Math.random() * 20 + 5 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+
+  function saveCart(){ 
+    localStorage.setItem('bn_cart', JSON.stringify(cart)); 
+  }
+  
+  function findCartItem(id){ 
+    return cart.find(ci => ci.id === id); 
+  }
+  
+  function addToCartById(id, addQty=1){ 
+    const item=menuItems.find(m=>m.id===id); 
+    if(!item) return;
+    
+    const ci=findCartItem(id); 
+    if(ci){ 
+      ci.qty+=addQty;
+    } else {
+      cart.push({id:id, qty:addQty});
+    } 
+    
+    saveCart(); 
+    renderCart(); 
+    updateCartCount();
+    
+    // Feedback visual
+    const btn = document.querySelector(`[data-id="${id}"]`);
+    if (btn) {
+      btn.style.background = 'var(--primary-gold)';
+      btn.style.color = 'var(--secondary-dark)';
+      setTimeout(() => {
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 300);
+    }
+  }
+  
+  function removeFromCartById(id){ 
+    cart=cart.filter(ci=>ci.id!==id); 
+    saveCart(); 
+    renderCart(); 
+    updateCartCount(); 
+  }
+  
+  function changeQty(id, qty){ 
+    if(qty<=0){ 
+      removeFromCartById(id); 
+      return;
+    } 
+    const ci=findCartItem(id); 
+    if(!ci) return; 
+    ci.qty=qty; 
+    saveCart(); 
+    renderCart(); 
+    updateCartCount(); 
+  }
+
+  function renderCart(){
+    const list=document.getElementById('cart-list'); 
+    list.innerHTML='';
+    
+    if(cart.length===0){ 
+      list.innerHTML=`
+        <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+          <div style="font-size: 48px; margin-bottom: 16px;">🛒</div>
+          <h3 style="color: var(--primary-gold); margin-bottom: 8px;">Carrinho Vazio</h3>
+          <p>Adicione algumas delícias italianas!</p>
+        </div>
+      `; 
+      document.getElementById('cart-total').textContent=money(0); 
+      return;
+    }
+    
+    let totalCents=0;
+    cart.forEach(ci=>{
+      const item=menuItems.find(m=>m.id===ci.id); 
+      if(!item) return;
+      
+      const itemTotal=item.priceCents*ci.qty; 
+      totalCents+=itemTotal;
+      
+      const li=document.createElement('li'); 
+      li.className='cart-item';
+      li.innerHTML=`
+        <div class="mini-thumb">
+          <img src="${item.img}" alt="${item.name}" loading="lazy">
+        </div>
+        <div class="cart-info">
+          <div class="title">${item.name}</div>
+          <div class="muted">${money(item.priceCents)} cada</div>
+          <div class="qty-controls">
+            <button class="dec" data-id="${ci.id}">−</button>
+            <div style="min-width:30px;text-align:center;font-weight:700;">${ci.qty}</div>
+            <button class="inc" data-id="${ci.id}">+</button>
+            <button class="remove-btn" title="Remover" data-id="${ci.id}">✕</button>
+            <div style="margin-left:auto;font-weight:800;color:var(--primary-gold);">${money(itemTotal)}</div>
+          </div>
+        </div>
+      `;
+      list.appendChild(li);
+    });
+    
+    document.getElementById('cart-total').textContent=money(totalCents);
+  }
+
+  function updateCartCount(){ 
+    const c=cart.reduce((s,ci)=>s+ci.qty,0); 
+    document.getElementById('cart-count').textContent=c; 
+    document.getElementById('cart-label').textContent=c > 0 ? `Carrinho (${c})` : 'Carrinho'; 
+  }
+
+  /* ===== Renderização do Menu ===== */
+  function renderMenu(){
+    const root = document.getElementById('menu-root');
+    root.innerHTML = '';
+    const categories = [...new Set(menuItems.map(i => i.category))];
+    
+    categories.forEach(cat=>{
+      const catDiv = document.createElement('section'); 
+      catDiv.className='category';
+      
+      const h=document.createElement('h2'); 
+      h.textContent=cat; 
+      catDiv.appendChild(h);
+      
+      const grid=document.createElement('div'); 
+      grid.className='grid';
+      
+      menuItems.filter(i=>i.category===cat).forEach((item, index)=>{
+        const card=document.createElement('article'); 
+        card.className='card';
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.innerHTML=`
+          <div class="thumb">
+            <img src="${item.img}" alt="${item.name}" loading="lazy">
+          </div>
+          <div class="card-info">
+            <div class="name">${item.name}</div>
+            <div class="desc">${item.desc}</div>
+            <div class="price-row">
+              <div class="price">${money(item.priceCents)}</div>
+              <div class="controls">
+                <button class="btn add-btn" data-id="${item.id}">Adicionar</button>
+                <button class="small-btn details-btn" data-id="${item.id}">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      
+      catDiv.appendChild(grid);
+      root.appendChild(catDiv);
+    });
+  }
+
+  /* ===== Event Listeners ===== */
+  document.addEventListener('click', e=>{
+    // Adicionar ao carrinho
+    if(e.target.matches('.add-btn')){ 
+      addToCartById(e.target.dataset.id,1); 
+    }
+    if(e.target.matches('.details-btn')){ 
+      addToCartById(e.target.dataset.id,1); 
+    }
+    
+    // Abrir/fechar carrinho
+    if(e.target.matches('#cart-btn')||e.target.closest('#cart-btn')){ 
+      openCart(); 
+    }
+    if(e.target.matches('#close-cart')||e.target.matches('#cart-overlay')){ 
+      closeCart(); 
+    }
+    
+    // Controles do carrinho
+    if(e.target.matches('.inc')){ 
+      const id=e.target.dataset.id; 
+      const ci=findCartItem(id); 
+      if(ci) changeQty(id,ci.qty+1); 
+    }
+    if(e.target.matches('.dec')){ 
+      const id=e.target.dataset.id; 
+      const ci=findCartItem(id); 
+      if(ci) changeQty(id,ci.qty-1); 
+    }
+    if(e.target.matches('.remove-btn')){ 
+      removeFromCartById(e.target.dataset.id); 
+    }
+  });
+
+  // Finalizar pedido
+  document.getElementById('checkout').addEventListener('click', ()=>{
+    if(cart.length===0){ 
+      alert('Seu carrinho está vazio!'); 
+      return; 
+    }
+    
+    let text='🍕 *PEDIDO PIZZARIA BELLA NAPOLI* %0A%0A'; 
+    let totalCents=0;
+    
+    // Adicionar itens
+    cart.forEach(ci=>{ 
+      const item=menuItems.find(m=>m.id===ci.id); 
+      const lineTotal=item.priceCents*ci.qty; 
+      totalCents+=lineTotal; 
+      text+=`• ${ci.qty}x ${item.name} - ${money(lineTotal)}%0A`; 
+    });
+    
+    // Adicionar mais informações
+    text+=`%0A*Total: ${money(totalCents)}*%0A%0A`;
+    text+=`📦 *INFORMAÇÕES DE ENTREGA*%0A`;
+    text+=`🏠 *Endereço Completo:*%0A`;
+    text+=`   Rua: ________________%0A`;
+    text+=`   Número: ________________%0A`;
+    text+=`   Bairro: ________________%0A`;
+    text+=`   Complemento: ________________%0A%0A`;
+    text+=`📞 *Telefone para Contato:* ________________%0A%0A`;
+    text+=`💳 *Forma de Pagamento:*%0A`;
+    text+=`   [ ] Cartão de Crédito%0A`;
+    text+=`   [ ] Cartão de Débito%0A`;
+    text+=`   [ ] PIX%0A`;
+    text+=`   [ ] Dinheiro%0A%0A`;
+    text+=`🕒 *Preferência de Horário:* ________________%0A%0A`;
+    text+=`📝 *Observações Adicionais:*%0A________________________`;
+    
+    const storePhone="5511999999999"; // Substitua pelo número real
+    const url=`https://wa.me/${storePhone}?text=${text}`;
+    
+    // Mostrar efeito de compra
+    showPurchaseEffect();
+    
+    // Limpar carrinho após pedido
+    setTimeout(() => {
+      cart = [];
+      saveCart();
+      renderCart();
+      updateCartCount();
+      closeCart();
+    }, 2000);
+    
+    // Abrir WhatsApp
+    setTimeout(() => {
+      window.open(url,'_blank');
+    }, 1500);
+  });
+
+  // Fechar efeito de compra
+  document.getElementById('close-purchase-effect').addEventListener('click', () => {
+    document.getElementById('purchase-effect').classList.remove('active');
+    // Limpar confetti
+    document.querySelectorAll('.confetti').forEach(confetti => confetti.remove());
+  });
+
+  // Fechar carrinho com ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeCart();
+      document.getElementById('purchase-effect').classList.remove('active');
+    }
+  });
+
+  /* ===== Inicialização ===== */
+  renderMenu(); 
+  renderCart(); 
+  updateCartCount();
+  createParticles();
+  </script>
+</body>
+</html>
